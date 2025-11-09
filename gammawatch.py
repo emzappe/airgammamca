@@ -29,10 +29,7 @@ import numpy as np
 from pygammaspec.spectrum import GammaSpectrum, Calibration
 from pygammaspec.visualization import plot_spectrum
 from pygammaspec.analysis import peak_search
-N_CHANNELS = 2000
-BIN_MIN = 0
-BIN_MAX = 10000  # Or the appropriate max for your device/data!
-BINS = np.linspace(BIN_MIN, BIN_MAX, N_CHANNELS + 1)
+
 class moniter:
 
     def background():
@@ -133,7 +130,7 @@ class image:
 
 
 ui.button('start', on_click=lambda: moniter.spec()) 
-img = ui.image('/home/elijah-zappe/histogram.png').classes('w-140 h-100 absolute-top-right').props('fit=scale-up')
+img = ui.image('/histogram.png').classes('w-140 h-100 absolute-top-right').props('fit=scale-up')
 ui.button('image reload', on_click= img.force_reload)
 ui.button('shutdown', on_click=lambda: image.button())
 ui.button('spectrum', on_click=lambda: moniter.spectrum())
